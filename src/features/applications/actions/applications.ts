@@ -11,13 +11,13 @@ import {
 
 const VALID_STATUSES = ['interested', 'applied', 'interview', 'offer', 'rejected'];
 
-export async function createApplicationAction(jobId: string) {
+export async function createApplicationAction(jobId: string, resumeVersionId?: string) {
   const user = await getUser();
   if (!user) {
     redirect('/login');
   }
 
-  await createApplication(jobId, user.id);
+  await createApplication(jobId, user.id, resumeVersionId);
   revalidatePath('/dashboard');
   revalidatePath('/dashboard/applications');
 }

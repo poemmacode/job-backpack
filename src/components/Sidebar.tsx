@@ -25,6 +25,7 @@ const MAIN_NAV: NavItem[] = [
 
 const TOOLS_NAV: NavItem[] = [
   { label: 'Search Profiles', href: '/dashboard/search-profiles', icon: '🎯' },
+  { label: 'Resume Versions', href: '/dashboard/resumes', icon: '📄' },
 ];
 
 const MANAGEMENT_NAV: NavItem[] = [

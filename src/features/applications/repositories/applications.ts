@@ -15,14 +15,15 @@ export async function getApplication(id: string, userId: string) {
   });
 }
 
-export async function createApplication(jobId: string, userId: string) {
+export async function createApplication(jobId: string, userId: string, resumeVersionId?: string) {
   return prisma.application.create({
     data: {
       jobId,
       userId,
       status: 'interested',
+      resumeVersionId,
     },
-    include: { job: true },
+    include: { job: true, resumeVersion: true },
   });
 }
 
