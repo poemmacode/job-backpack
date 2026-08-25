@@ -79,6 +79,14 @@ export function ResumeVersionCard({ resumeVersion, onRefresh }: ResumeVersionCar
       </div>
 
       <div className="mt-4 flex items-center gap-2">
+        <a
+          href={resumeVersion.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm text-green-600 hover:text-green-800 px-3 py-1.5"
+        >
+          View
+        </a>
         {!resumeVersion.isDefault && (
           <button
             onClick={handleSetDefault}

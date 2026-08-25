@@ -8,6 +8,7 @@ import {
   updateApplicationStatus,
   deleteApplication,
 } from '../repositories/applications';
+import { prisma } from '@/lib/prisma';
 
 const VALID_STATUSES = ['interested', 'applied', 'interview', 'offer', 'rejected'];
 
@@ -46,4 +47,32 @@ export async function deleteApplicationAction(id: string) {
   await deleteApplication(id, user.id);
   revalidatePath('/dashboard');
   revalidatePath('/dashboard/applications');
+}
+
+export async function updateApplicationResumeVersionAction(
+  applicationId: string,
+  resumeVersionId: string | null
+) {
+  const user = await getUser();
+  if (!user) {
+    redirect('/login');
+  }
+
+  const application = await prisma.application.findFirst({
+    where: { id: applicationId, userId: user.id },
+  });
+
+  if (!application) {
+    return { error: 'Application not found' };
+  }
+
+  await prisma.application.update({
+    where: { id: applicationId },
+    data: { resumeVersionId },
+  });
+
+  revalidatePath('/dashboard');
+  revalidatePath('/dashboard/applications');
+  revalidatePath(`/dashboard/applications/${applicationId}`);
+  return { success: true };
 }

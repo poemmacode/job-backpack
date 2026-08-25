@@ -12,6 +12,7 @@ import { AttachmentSection } from '@/features/attachments/components/AttachmentS
 import { getAttachments } from '@/features/attachments/repositories/attachments';
 import { RecruiterSection } from '@/features/recruiters/components/RecruiterSection';
 import { getRecruitersByApplication } from '@/features/recruiters/repositories/recruiters';
+import { ResumeVersionSection } from '@/features/applications/components/ResumeVersionSection';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -98,6 +99,13 @@ export default async function ApplicationDetailPage({ params }: PageProps) {
             <StatusUpdateButton applicationId={application.id} currentStatus={application.status} />
             <DeleteApplicationButton applicationId={application.id} />
           </div>
+        </div>
+
+        <div className="mt-6 bg-white rounded-xl border border-gray-200 p-6">
+          <ResumeVersionSection
+            applicationId={application.id}
+            currentResumeVersion={application.resumeVersion}
+          />
         </div>
 
         <div className="mt-6 bg-white rounded-xl border border-gray-200 p-6">

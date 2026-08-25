@@ -33,6 +33,7 @@
 | 027 | Notifications Center           | V2             | Media     | ⏳ Pendiente  |
 | 028 | Documents Library              | V2             | Media     | ⏳ Pendiente  |
 | 029 | Resume Versions                | V2             | Alta      | ✅ Completado  |
+| 030 | Resume Viewer & App Linking    | V2             | Alta      | ✅ Completado  |
 | 030 | Cover Letter Generator         | V2             | Media     | ⏳ Pendiente  |
 | 031 | Company Profiles               | V2             | Baja      | ⏳ Pendiente  |
 | 032 | Recruiter CRM                  | V2             | Media     | ⏳ Pendiente  |

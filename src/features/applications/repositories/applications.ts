@@ -11,7 +11,7 @@ export async function getApplications(userId: string) {
 export async function getApplication(id: string, userId: string) {
   return prisma.application.findFirst({
     where: { id, userId },
-    include: { job: true },
+    include: { job: true, resumeVersion: true },
   });
 }
 
