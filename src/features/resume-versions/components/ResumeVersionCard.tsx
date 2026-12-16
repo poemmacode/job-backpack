@@ -48,28 +48,25 @@ export function ResumeVersionCard({ resumeVersion, onRefresh }: ResumeVersionCar
   }
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-md transition-shadow">
+    <div className="bg-card rounded-xl border border-line p-6 hover:shadow-md transition-shadow">
       <div className="flex justify-between items-start">
         <div className="flex-1">
           <div className="flex items-center gap-2">
-            <h3 className="text-lg font-semibold text-gray-900">{resumeVersion.name}</h3>
+            <h3 className="text-lg font-semibold text-ink">{resumeVersion.name}</h3>
             {resumeVersion.isDefault && (
-              <span className="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full">
+              <span className="px-2 py-1 text-xs font-medium bg-accent-soft text-action rounded-full">
                 Default
               </span>
             )}
           </div>
-          <p className="text-sm text-gray-600 mt-1">
+          <p className="text-sm text-muted mt-1">
             {RESUME_FILE_TYPE_LABELS[resumeVersion.type] || resumeVersion.type} •{' '}
             {formatResumeFileSize(resumeVersion.size)}
           </p>
           {resumeVersion.tags.length > 0 && (
             <div className="flex flex-wrap gap-1 mt-2">
               {resumeVersion.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-2 py-1 text-xs bg-gray-100 text-gray-700 rounded-full"
-                >
+                <span key={tag} className="px-2 py-1 text-xs bg-surface text-ink rounded-full">
                   {tag}
                 </span>
               ))}
@@ -91,7 +88,7 @@ export function ResumeVersionCard({ resumeVersion, onRefresh }: ResumeVersionCar
           <button
             onClick={handleSetDefault}
             disabled={isSettingDefault}
-            className="text-sm text-blue-600 hover:text-blue-800 px-3 py-1.5"
+            className="text-sm text-action underline-offset-4 hover:underline px-3 py-1.5"
           >
             {isSettingDefault ? 'Setting...' : 'Set as Default'}
           </button>
@@ -99,7 +96,7 @@ export function ResumeVersionCard({ resumeVersion, onRefresh }: ResumeVersionCar
         <button
           onClick={handleClone}
           disabled={isCloning}
-          className="text-sm text-gray-600 hover:text-gray-800 px-3 py-1.5"
+          className="text-sm text-muted hover:text-ink px-3 py-1.5"
         >
           {isCloning ? 'Cloning...' : 'Clone'}
         </button>
@@ -112,7 +109,7 @@ export function ResumeVersionCard({ resumeVersion, onRefresh }: ResumeVersionCar
         </button>
       </div>
 
-      <p className="mt-3 text-xs text-gray-500">
+      <p className="mt-3 text-xs text-muted">
         Created {new Date(resumeVersion.createdAt).toLocaleDateString()}
       </p>
     </div>

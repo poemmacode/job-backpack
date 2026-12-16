@@ -124,11 +124,11 @@ export function KanbanBoard({ applications }: KanbanBoardProps) {
 
         <DragOverlay>
           {activeApplication ? (
-            <div className="bg-white border border-gray-200 rounded-lg p-3 shadow-lg opacity-90 w-[260px]">
-              <h4 className="text-sm font-medium text-gray-900 line-clamp-1">
+            <div className="bg-card border border-line rounded-lg p-3 shadow-lg opacity-90 w-[260px]">
+              <h4 className="text-sm font-medium text-ink line-clamp-1">
                 {activeApplication.job.title}
               </h4>
-              <p className="text-xs text-gray-600 mt-1">{activeApplication.job.company}</p>
+              <p className="text-xs text-muted mt-1">{activeApplication.job.company}</p>
             </div>
           ) : null}
         </DragOverlay>

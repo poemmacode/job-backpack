@@ -24,7 +24,8 @@ npm install
 
 ### 2. Variables de entorno
 
-Copia `.env.example` a `.env` y configura las variables:
+Copia `.env.example` a `.env` y configura las variables (`NEXT_PUBLIC_SITE_URL` es la dirección
+pública del sitio: redirecciones de auth e imágenes para compartir):
 
 ```bash
 cp .env.example .env
@@ -70,6 +71,37 @@ src/
 ├── types/          # TypeScript types
 └── utils/          # Utility functions
 ```
+
+## Diseño (Feature 041)
+
+La interfaz sigue la skill `design-taste-frontend` (tasteskill 2.5). Lo que hay que saber para mantenerla:
+
+- **Tokens.** Paleta `teal-on-paper`, tipografía Instrument Sans + DM Mono y radios suaves (8/12/20) viven en
+  `src/app/globals.css` (`:root` y `@theme inline`). Usa las clases de token (`bg-ground`, `bg-surface`,
+  `bg-card`, `text-ink`, `text-muted`, `bg-action`, `border-line`…) en lugar de colores de Tailwind; no uses violeta.
+  `rounded-lg` son controles (8px), `rounded-xl` tarjetas (12px), `rounded-2xl` marcos (20px).
+- **Botones.** Todos salen de `src/components/Button.tsx`: `<Button>` o, para un enlace con aspecto de botón,
+  `className={buttonClassName({ variant, size })}`. Un solo par (primario y secundario) más `danger`.
+- **Íconos.** `src/components/icons/` (glifos de Lucide, ISC). Nada de emojis en la navegación.
+- **Kit de la skill.** `public/assets/` (`motion/`, `moments/`, `icons/`) se copia sin cambios; ESLint lo ignora
+  y el middleware de auth no lo intercepta. La landing está en `src/features/landing/` con su CSS en `landing.css`.
+- **Foco.** `globals.css` dibuja el anillo de foco (`:focus-visible`); no agregues `outline-none` ni
+  `focus:outline-none`.
+
+### Revisar la landing con la skill
+
+Con `npm run dev` corriendo (la skill está en `~/.claude/skills/design-taste-frontend`):
+
+```bash
+S=~/.claude/skills/design-taste-frontend
+node $S/scripts/copy-lint.mjs http://localhost:3000/ --kind software
+node $S/scripts/consistency.mjs http://localhost:3000/ --widths 1440,1024,820,768,390 --rhythm-widths 1440,820,768,390 --profile .taste-skill/chrome-check --page software --category "job application tracker" --primary "Create your account"
+node $S/assets/layout/check.mjs --url http://localhost:3000/ --profile .taste-skill/chrome-check --sizes 1440x900,1024x768,820x1180,768x1024,390x844 --shots shots/layout
+node $S/scripts/gate.mjs http://localhost:3000/
+```
+
+`perf.mjs` se corre contra el build de producción (`npm run build && npm run start`), no contra `dev`.
+Los perfiles de Chrome (`.taste-skill/chrome-*`) y las capturas (`shots/`) están en `.gitignore`.
 
 ## Arquitectura
 

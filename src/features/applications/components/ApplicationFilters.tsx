@@ -32,8 +32,8 @@ export function ApplicationFilters({
             onClick={() => onStatusChange(option.value)}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               selectedStatus === option.value
-                ? 'bg-blue-600 text-white'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                ? 'bg-action text-white'
+                : 'bg-surface text-ink hover:bg-line'
             }`}
           >
             {option.label} ({count})

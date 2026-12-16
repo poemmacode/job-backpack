@@ -1,5 +1,10 @@
+export { LandingNav } from './components/LandingNav';
 export { Hero } from './components/Hero';
-export { TargetAudience } from './components/TargetAudience';
-export { Features } from './components/Features';
-export { HowItWorks } from './components/HowItWorks';
-export { Footer } from './components/Footer';
+export { TrackerSection } from './components/TrackerSection';
+export { ResumesSection } from './components/ResumesSection';
+export { FollowUpSection } from './components/FollowUpSection';
+export { AnalyticsSection } from './components/AnalyticsSection';
+export { ExtensionSection } from './components/ExtensionSection';
+export { QuestionsSection } from './components/QuestionsSection';
+export { ClosingFooter } from './components/ClosingFooter';
+export { getMainAction, LANDING_SECTIONS, type MainAction } from './main-action';

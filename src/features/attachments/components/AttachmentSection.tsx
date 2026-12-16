@@ -24,7 +24,9 @@ export function AttachmentSection({ applicationId, initialAttachments }: Attachm
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-gray-900">Attachments ({initialAttachments.length})</h3>
+        <h3 className="text-lg font-semibold text-ink">
+          Attachments ({initialAttachments.length})
+        </h3>
       </div>
 
       <AttachmentForm
@@ -32,7 +34,10 @@ export function AttachmentSection({ applicationId, initialAttachments }: Attachm
         onAttachmentUploaded={handleAttachmentUploaded}
       />
 
-      <AttachmentList attachments={initialAttachments} onAttachmentDeleted={handleAttachmentDeleted} />
+      <AttachmentList
+        attachments={initialAttachments}
+        onAttachmentDeleted={handleAttachmentDeleted}
+      />
     </div>
   );
 }

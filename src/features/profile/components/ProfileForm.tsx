@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { updateProfileAction } from '../actions/profile';
 import type { UserProfile } from '../types';
+import { buttonClassName } from '@/components/Button';
 
 interface ProfileFormProps {
   user: UserProfile;
@@ -28,8 +29,8 @@ export function ProfileForm({ user }: ProfileFormProps) {
   }
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-6">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Personal Information</h3>
+    <div className="bg-card rounded-xl border border-line p-6">
+      <h3 className="text-lg font-semibold text-ink mb-4">Personal Information</h3>
 
       {message && (
         <div
@@ -45,7 +46,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="name" className="block text-sm font-medium text-ink mb-1">
             Name
           </label>
           <input
@@ -54,13 +55,13 @@ export function ProfileForm({ user }: ProfileFormProps) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full px-3 py-2 border border-line-strong rounded-lg focus:border-action"
             placeholder="Your name"
           />
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="email" className="block text-sm font-medium text-ink mb-1">
             Email
           </label>
           <input
@@ -68,15 +69,15 @@ export function ProfileForm({ user }: ProfileFormProps) {
             id="email"
             value={user.email}
             disabled
-            className="w-full px-3 py-2 border border-gray-200 rounded-lg bg-gray-50 text-gray-500"
+            className="w-full px-3 py-2 border border-line rounded-lg bg-ground text-muted"
           />
-          <p className="text-xs text-gray-500 mt-1">Email cannot be changed</p>
+          <p className="text-xs text-muted mt-1">Email cannot be changed</p>
         </div>
 
         <button
           type="submit"
           disabled={isPending || name === (user.name || '')}
-          className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          className={buttonClassName({ size: 'sm' })}
         >
           {isPending ? 'Saving...' : 'Save Changes'}
         </button>

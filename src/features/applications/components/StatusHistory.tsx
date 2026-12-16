@@ -27,13 +27,13 @@ export function StatusHistory({ createdAt, updatedAt }: StatusHistoryProps) {
   const hasBeenUpdated = new Date(updatedAt).getTime() > new Date(createdAt).getTime() + 1000;
 
   return (
-    <div className="text-sm text-gray-600 space-y-1">
+    <div className="text-sm text-muted space-y-1">
       <p>
-        <span className="text-gray-500">Applied:</span> {formatDate(createdAt)}
+        <span className="text-muted">Applied:</span> {formatDate(createdAt)}
       </p>
       {hasBeenUpdated && (
         <p>
-          <span className="text-gray-500">Last updated:</span> {formatDate(updatedAt)} (
+          <span className="text-muted">Last updated:</span> {formatDate(updatedAt)} (
           {getTimeAgo(updatedAt)})
         </p>
       )}

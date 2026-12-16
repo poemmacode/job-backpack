@@ -36,16 +36,16 @@ export function KanbanCard({ application }: KanbanCardProps) {
       style={style}
       {...attributes}
       {...listeners}
-      className={`bg-white border border-gray-200 rounded-lg p-3 cursor-grab active:cursor-grabbing hover:shadow-md transition-shadow ${
+      className={`bg-card border border-line rounded-lg p-3 cursor-grab active:cursor-grabbing hover:shadow-md transition-shadow ${
         isDragging ? 'shadow-lg' : ''
       }`}
     >
       <Link href={`/dashboard/applications/${application.id}`}>
-        <h4 className="text-sm font-medium text-gray-900 hover:text-blue-600 line-clamp-1">
+        <h4 className="text-sm font-medium text-ink hover:text-action line-clamp-1">
           {application.job.title}
         </h4>
-        <p className="text-xs text-gray-600 mt-1">{application.job.company}</p>
-        <p className="text-xs text-gray-500 mt-2">{formatDate(application.createdAt)}</p>
+        <p className="text-xs text-muted mt-1">{application.job.company}</p>
+        <p className="text-xs text-muted mt-2">{formatDate(application.createdAt)}</p>
       </Link>
     </div>
   );

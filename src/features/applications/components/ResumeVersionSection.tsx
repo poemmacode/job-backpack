@@ -4,13 +4,17 @@ import { useState, useEffect, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { updateApplicationResumeVersionAction } from '../actions/applications';
 import type { ResumeVersion } from '@/features/resume-versions/types/resume-versions';
+import { buttonClassName } from '@/components/Button';
 
 interface ResumeVersionSectionProps {
   applicationId: string;
   currentResumeVersion: ResumeVersion | null;
 }
 
-export function ResumeVersionSection({ applicationId, currentResumeVersion }: ResumeVersionSectionProps) {
+export function ResumeVersionSection({
+  applicationId,
+  currentResumeVersion,
+}: ResumeVersionSectionProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [resumeVersions, setResumeVersions] = useState<ResumeVersion[]>([]);
@@ -39,10 +43,7 @@ export function ResumeVersionSection({ applicationId, currentResumeVersion }: Re
 
   function handleSave() {
     startTransition(async () => {
-      await updateApplicationResumeVersionAction(
-        applicationId,
-        selectedId || null
-      );
+      await updateApplicationResumeVersionAction(applicationId, selectedId || null);
       setHasChanges(false);
       router.refresh();
     });
@@ -55,14 +56,14 @@ export function ResumeVersionSection({ applicationId, currentResumeVersion }: Re
 
   return (
     <div className="space-y-4">
-      <h3 className="text-lg font-semibold text-gray-900">Resume Version</h3>
+      <h3 className="text-lg font-semibold text-ink">Resume Version</h3>
 
       <div className="flex items-center gap-3">
         <select
           value={selectedId}
           onChange={handleChange}
           disabled={isPending}
-          className="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:opacity-50"
+          className="flex-1 px-3 py-2 border border-line-strong rounded-lg text-sm focus:border-action disabled:opacity-50"
         >
           <option value="">No resume attached</option>
           {resumeVersions.map((rv) => (
@@ -77,14 +78,14 @@ export function ResumeVersionSection({ applicationId, currentResumeVersion }: Re
             <button
               onClick={handleSave}
               disabled={isPending}
-              className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50"
+              className={buttonClassName({ size: 'sm' })}
             >
               {isPending ? 'Saving...' : 'Save'}
             </button>
             <button
               onClick={handleClear}
               disabled={isPending}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 disabled:opacity-50"
+              className={buttonClassName({ variant: 'secondary', size: 'sm' })}
             >
               Cancel
             </button>
@@ -93,29 +94,31 @@ export function ResumeVersionSection({ applicationId, currentResumeVersion }: Re
       </div>
 
       {currentResumeVersion && !hasChanges && (
-        <div className="flex items-center gap-2 text-sm text-gray-600">
+        <div className="flex items-center gap-2 text-sm text-muted">
           <span>Currently attached:</span>
           <a
             href={currentResumeVersion.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-600 hover:underline"
+            className="text-action hover:underline"
           >
             {currentResumeVersion.name}
           </a>
-          <button
-            onClick={handleClear}
-            className="text-gray-400 hover:text-gray-600"
-          >
+          <button onClick={handleClear} className="text-muted hover:text-ink">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
             </svg>
           </button>
         </div>
       )}
 
       {!currentResumeVersion && !hasChanges && (
-        <p className="text-sm text-gray-500">No resume attached to this application.</p>
+        <p className="text-sm text-muted">No resume attached to this application.</p>
       )}
     </div>
   );

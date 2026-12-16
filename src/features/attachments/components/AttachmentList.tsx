@@ -11,7 +11,7 @@ interface AttachmentListProps {
 export function AttachmentList({ attachments, onAttachmentDeleted }: AttachmentListProps) {
   if (attachments.length === 0) {
     return (
-      <div className="text-center py-8 text-gray-500 text-sm">
+      <div className="text-center py-8 text-muted text-sm">
         No attachments yet. Upload your first file above.
       </div>
     );

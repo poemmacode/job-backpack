@@ -1,27 +1,361 @@
 @import 'tailwindcss';
 
+/*
+  Job Backpack design system (Feature 041, taste-skill).
+  Dealt values (spec/features/041-ui-redesign-taste/plan.md, "Reparto"):
+  palette teal-on-paper, type instrument (Instrument Sans + DM Mono), radius soft, buttons arrow.
+  The --p-* block is the palette as start.mjs printed it; keep it as printed.
+  The motion layer (public/assets/motion) and the moment (public/assets/moments) read the
+  short tokens below (--bg, --ink, --action, ...): do not rename them.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --p-bg: #f7f9f8;
+  --p-surface: #ebf0ee;
+  --p-ink: #06525c;
+  --p-muted: #2f737d;
+  --p-accent: #06525c;
+  --p-accent-ink: #f7f9f8;
+  --p-action: #06525c;
+  --p-action-ink: #f7f9f8;
+  --p-inv-bg: #06525c;
+  --p-inv-surface: #205d66;
+  --p-inv-ink: #f7f9f8;
+  --p-inv-muted: #c1d0d2;
+  --p-inv-accent: #f7f9f8;
+  --p-inv-accent-ink: #06525c;
+  --p-inv-action: #f7f9f8;
+  --p-inv-action-ink: #06525c;
+
+  --display-weight: 500;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+
+  /* the short tokens the kit and the components read */
+  --bg: var(--p-bg);
+  --surface: var(--p-surface);
+  --card: #ffffff;
+  --ink: var(--p-ink);
+  --muted: var(--p-muted);
+  --accent: var(--p-accent);
+  --action: var(--p-action);
+  --action-ink: var(--p-action-ink);
+  --line: color-mix(in oklab, var(--ink) 14%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 30%, transparent);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  /* radius: soft */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-btn: 8px;
+
+  /* spacing scale 4 .. 128 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* rhythm (desktop; phone values below) */
+  --nav: 72px;
+  --padt: 120px;
+  --padb: 72px;
+  --gut: 80px;
+  --hgap: 48px;
+  --hpadb: 64px;
+  --bar: 0px;
+  --btn-h: 44px;
+
+  /* type scale (1440 / 390 through clamp) */
+  --t-h1: clamp(38px, 2.4vw + 28.6px, 72px);
+  --t-h1-side: clamp(40px, 1.143vw + 35.54px, 52px);
+  --t-h2: clamp(30px, 1.714vw + 23.3px, 48px);
+  --t-h3: clamp(24px, 0.38vw + 22.5px, 28px);
+  --t-lead: clamp(18px, 0.19vw + 17.3px, 20px);
+  --t-card: clamp(18px, 0.19vw + 17.3px, 20px);
+  --t-body: 16px;
+  --t-small: 14px;
+  --t-label: 13px;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --gut: 48px;
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --nav: 56px;
+    --padt: 96px;
+    --padb: 48px;
+    --gut: 24px;
+    --hgap: 40px;
+    --hpadb: 24px;
+  }
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ground: var(--bg);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: color-mix(in oklab, var(--action) 9%, var(--card));
+  --color-action: var(--action);
+  --color-action-hover: color-mix(in oklab, var(--action) 84%, var(--bg));
+  --color-action-ink: var(--action-ink);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-inv: var(--p-inv-bg);
+  --color-inv-surface: var(--p-inv-surface);
+  --color-inv-ink: var(--p-inv-ink);
+  --color-inv-muted: var(--p-inv-muted);
+
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-display: var(--font-instrument), system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* the soft scale (8/12/20) on Tailwind's names: rounded-lg controls, rounded-xl cards, rounded-2xl frames */
+  --radius-lg: var(--r-sm);
+  --radius-xl: var(--r-md);
+  --radius-2xl: var(--r-lg);
+  --radius-btn: var(--r-btn);
+
+  --ease-ui: var(--ease);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+html {
+  scroll-padding-top: 0;
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-size: var(--t-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-input, textarea, select {
-  color: #171717 !important;
+h1,
+h2,
+h3 {
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
+  letter-spacing: var(--display-tracking);
+  hyphens: manual;
 }
 
-input::placeholder, textarea::placeholder, select::placeholder {
-  color: #6b7280 !important;
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* ---------------------------------------------------------------- page frame */
+  .wrap {
+    width: min(100% - 2 * var(--gut), 1280px);
+    margin-inline: auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: var(--s-2) var(--s-4);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: var(--r-sm);
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .skip-link:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* every landing section is exactly one or two screens (layout-v4.md, section 2) */
+  .section {
+    height: calc(var(--h, 1) * 100svh);
+    padding-top: var(--padt);
+    padding-bottom: calc(var(--padb) + var(--bar));
+    overflow: clip;
+    position: relative;
+  }
+
+  .ground-surface {
+    background: var(--surface);
+  }
+
+  .ground-inverse {
+    --bg: var(--p-inv-bg);
+    --surface: var(--p-inv-surface);
+    --ink: var(--p-inv-ink);
+    --muted: var(--p-inv-muted);
+    --action: var(--p-inv-action);
+    --action-ink: var(--p-inv-action-ink);
+    --accent: var(--p-inv-accent);
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .t-h2 {
+    font-size: var(--t-h2);
+    line-height: 1.08;
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  /* ---------------------------------------------------------------- buttons
+     One pair (primary, secondary), dealt look "arrow": a filled primary with the drawn arrow and a
+     text-link secondary. Hover, press and the arrow's travel come from the motion layer. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    min-height: var(--btn-h);
+    padding-inline: var(--s-5);
+    border-radius: var(--r-btn);
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: var(--t-body);
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled='true'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn--primary {
+    background: var(--action);
+    color: var(--action-ink);
+  }
+
+  /* the "arrow" look: the secondary is a text link at the button's height (no box) */
+  .btn--secondary {
+    background: none;
+    color: var(--ink);
+    border-color: transparent;
+    padding-inline: var(--s-2);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--line-strong);
+  }
+
+  .btn--secondary:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* the drawn arrow after the label, only on the actions that lead somewhere (.btn--go) */
+  .btn--go::after {
+    content: '';
+    flex: none;
+    width: 12px;
+    height: 12px;
+    margin-right: -2px;
+    background: currentColor;
+    -webkit-mask: var(--btn-glyph) center / contain no-repeat;
+    mask: var(--btn-glyph) center / contain no-repeat;
+    transition: transform 150ms var(--ease);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn--go:hover::after {
+      transform: translateX(3px);
+    }
+  }
+
+  .btn--danger {
+    background: #b42318;
+    color: #ffffff;
+  }
+
+  .btn--sm {
+    --btn-h: 36px;
+    padding-inline: var(--s-4);
+    font-size: var(--t-small);
+  }
+
+  .btn--xl {
+    min-height: 88px;
+    font-size: 32px;
+    font-family: var(--font-instrument), system-ui, sans-serif;
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+  }
+
+  @media (max-width: 639px) {
+    .btn--xl {
+      min-height: 48px;
+      font-size: 18px;
+    }
+  }
+
+  .link {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  /* ---------------------------------------------------------------- cards
+     One card: white on the ground, a 1px line, the large radius. A linked card lifts 2px
+     (motion layer); .m-nolift keeps a card with no link still. */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+  }
+
+  .field__error {
+    color: #b42318;
+    font-size: var(--t-small);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

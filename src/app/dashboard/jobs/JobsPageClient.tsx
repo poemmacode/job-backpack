@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import type { Job } from '@prisma/client';
-import { Button } from '@/components/Button';
+import { buttonClassName } from '@/components/Button';
 import { JobSearchBar } from '@/features/jobs/components/JobSearchBar';
 import { JobFilters } from '@/features/jobs/components/JobFilters';
 import { JobList } from '@/features/jobs/components/JobList';
@@ -24,12 +24,12 @@ export function JobsPageClient({ jobs }: JobsPageClientProps) {
   } = useJobFilters(jobs);
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-20">
+    <div className="min-h-screen bg-ground pt-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex justify-between items-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">My Jobs</h1>
-          <Link href="/dashboard/jobs/new">
-            <Button>Add Job</Button>
+          <h1 className="text-3xl font-bold text-ink">My Jobs</h1>
+          <Link href="/dashboard/jobs/new" className={buttonClassName()}>
+            Add Job
           </Link>
         </div>
 

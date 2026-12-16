@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     'out/**',
     'build/**',
     'next-env.d.ts',
+    // The taste-skill kit (Feature 041), copied unchanged: its own code, not linted as ours.
+    'public/assets/**',
   ]),
 ]);
 

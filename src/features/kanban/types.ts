@@ -16,8 +16,8 @@ export const KANBAN_COLUMNS: Omit<KanbanColumn, 'applications'>[] = [
   {
     id: 'applied',
     title: 'Applied',
-    color: 'border-blue-500',
-    bgColor: 'bg-blue-50',
+    color: 'border-action',
+    bgColor: 'bg-accent-soft',
   },
   {
     id: 'interview',

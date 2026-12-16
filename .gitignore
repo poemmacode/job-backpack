@@ -47,3 +47,10 @@ next-env.d.ts
 
 # Sentry Config File
 .env.sentry-build-plugin
+
+# taste-skill (Feature 041): Chrome profiles and screenshots from the design checks
+/.taste-skill/chrome-*
+/shots/
+/.taste-skill/gate/
+/.taste-skill/gate.json
+/.taste-skill/build.done.json

@@ -1,6 +1,7 @@
 'use client';
 
 import type { JobFilters as JobFiltersType } from '../utils/filterJobs';
+import { buttonClassName } from '@/components/Button';
 
 interface JobFiltersProps {
   filters: JobFiltersType;
@@ -24,7 +25,7 @@ export function JobFilters({
       <select
         value={filters.company}
         onChange={(e) => onFilterChange('company', e.target.value)}
-        className="px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+        className="px-4 py-2 border border-line-strong rounded-lg shadow-sm focus:border-action"
       >
         <option value="">All Companies</option>
         {companies.map((company) => (
@@ -37,7 +38,7 @@ export function JobFilters({
       <select
         value={filters.location}
         onChange={(e) => onFilterChange('location', e.target.value)}
-        className="px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+        className="px-4 py-2 border border-line-strong rounded-lg shadow-sm focus:border-action"
       >
         <option value="">All Locations</option>
         {locations.map((location) => (
@@ -50,7 +51,7 @@ export function JobFilters({
       <select
         value={filters.dateRange}
         onChange={(e) => onFilterChange('dateRange', e.target.value as JobFiltersType['dateRange'])}
-        className="px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+        className="px-4 py-2 border border-line-strong rounded-lg shadow-sm focus:border-action"
       >
         <option value="all">All Time</option>
         <option value="week">Last Week</option>
@@ -58,10 +59,7 @@ export function JobFilters({
       </select>
 
       {hasActiveFilters && (
-        <button
-          onClick={onClear}
-          className="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200"
-        >
+        <button onClick={onClear} className={buttonClassName({ variant: 'secondary', size: 'sm' })}>
           Clear Filters
         </button>
       )}

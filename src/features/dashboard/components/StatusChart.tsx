@@ -7,13 +7,13 @@ interface StatusChartProps {
 }
 
 const STATUS_COLORS: Record<ApplicationStatus, string> = {
-  interested: 'bg-gray-500',
-  applied: 'bg-blue-500',
+  interested: 'bg-muted',
+  applied: 'bg-action',
   interview: 'bg-yellow-500',
   offer: 'bg-green-500',
   accepted: 'bg-emerald-600',
   rejected: 'bg-red-500',
-  ghosted: 'bg-gray-400',
+  ghosted: 'bg-line-strong',
   withdrawn: 'bg-orange-500',
 };
 
@@ -46,16 +46,16 @@ export function StatusChart({ byStatus }: StatusChartProps) {
 
   if (activeStatuses.length === 0) {
     return (
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-sm font-medium text-gray-600 mb-4">Status Distribution</h3>
-        <p className="text-gray-500 text-sm">No applications yet</p>
+      <div className="bg-card rounded-xl border border-line p-6">
+        <h3 className="text-sm font-medium text-muted mb-4">Status Distribution</h3>
+        <p className="text-muted text-sm">No applications yet</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-6">
-      <h3 className="text-sm font-medium text-gray-600 mb-4">Status Distribution</h3>
+    <div className="bg-card rounded-xl border border-line p-6">
+      <h3 className="text-sm font-medium text-muted mb-4">Status Distribution</h3>
       <div className="space-y-3">
         {activeStatuses.map((status) => {
           const count = byStatus[status] || 0;
@@ -64,10 +64,10 @@ export function StatusChart({ byStatus }: StatusChartProps) {
           return (
             <div key={status}>
               <div className="flex items-center justify-between text-sm mb-1">
-                <span className="text-gray-700">{STATUS_LABELS[status]}</span>
-                <span className="font-medium text-gray-900">{count}</span>
+                <span className="text-ink">{STATUS_LABELS[status]}</span>
+                <span className="font-medium text-ink">{count}</span>
               </div>
-              <div className="w-full bg-gray-100 rounded-full h-2">
+              <div className="w-full bg-surface rounded-full h-2">
                 <div
                   className={`h-2 rounded-full ${STATUS_COLORS[status]}`}
                   style={{ width: `${percentage}%` }}

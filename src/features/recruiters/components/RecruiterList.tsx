@@ -29,10 +29,10 @@ export function RecruiterList({ recruiters }: RecruiterListProps) {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search recruiters..."
-          className="w-full px-4 py-2 pl-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          className="w-full px-4 py-2 pl-10 border border-line-strong rounded-lg focus:border-action"
         />
         <svg
-          className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+          className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -47,7 +47,7 @@ export function RecruiterList({ recruiters }: RecruiterListProps) {
       </div>
 
       {filteredRecruiters.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 text-muted">
           {searchQuery ? 'No recruiters found matching your search.' : 'No recruiters yet.'}
         </div>
       ) : (

@@ -27,20 +27,18 @@ export function RecruiterSection({ applicationId, recruiters }: RecruiterSection
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-gray-900">
-          Recruiters ({recruiters.length})
-        </h3>
+        <h3 className="text-lg font-semibold text-ink">Recruiters ({recruiters.length})</h3>
         <button
           type="button"
           onClick={() => setShowAssociateDialog(true)}
-          className="text-sm text-blue-600 hover:text-blue-700 font-medium"
+          className="text-sm text-action underline-offset-4 hover:underline font-medium"
         >
           + Associate
         </button>
       </div>
 
       {recruiters.length === 0 ? (
-        <p className="text-sm text-gray-500 py-4">
+        <p className="text-sm text-muted py-4">
           No recruiters associated yet. Click &quot;Associate&quot; to add one.
         </p>
       ) : (
@@ -48,12 +46,9 @@ export function RecruiterSection({ applicationId, recruiters }: RecruiterSection
           {recruiters.map((association) => (
             <div
               key={association.id}
-              className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
+              className="flex items-center justify-between p-3 bg-ground rounded-lg"
             >
-              <RecruiterBadge
-                recruiter={association.recruiter}
-                role={association.role}
-              />
+              <RecruiterBadge recruiter={association.recruiter} role={association.role} />
               <button
                 type="button"
                 onClick={() => handleDisassociate(association.recruiterId)}

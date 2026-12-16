@@ -45,6 +45,7 @@
 | 038 | AI Skill Gap Analysis          | AI             | Alta      | ⏳ Pendiente  |
 | 039 | AI Job Matching                | AI             | Alta      | ⏳ Pendiente  |
 | 040 | Public Feedback & Roadmap      | Growth         | Baja      | ⏳ Pendiente  |
+| 041 | UI Redesign (taste-skill)      | Foundation     | Alta      | ✅ Completado |
 
 
 ## Futuro
@@ -55,3 +56,8 @@
 - Import/Export
 - LinkedIn Integration
 - Notificaciones
+- Fotografías propias del producto y de personas usándolo en la landing (Feature 041 usa solo UI dibujada)
+- Modo oscuro con los tokens de Feature 041
+- Íconos de línea en el timeline de actividad (hoy emojis en `activity/types.ts`)
+- Nav de la landing que marque la sección visible al hacer scroll
+- Migrar `src/middleware.ts` a la convención `proxy` de Next.js 16 (aviso del build)

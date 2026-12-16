@@ -15,15 +15,11 @@ export default async function EditJobPage({ params }: { params: Promise<{ id: st
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-20">
+    <div className="min-h-screen bg-ground pt-20">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Edit Job</h1>
-        <div className="bg-white rounded-xl border border-gray-200 p-8">
-          <JobForm
-            jobId={job.id}
-            initialData={job}
-            submitLabel="Update Job"
-          />
+        <h1 className="text-3xl font-bold text-ink mb-8">Edit Job</h1>
+        <div className="bg-card rounded-xl border border-line p-8">
+          <JobForm jobId={job.id} initialData={job} submitLabel="Update Job" />
         </div>
       </div>
     </div>

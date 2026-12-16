@@ -26,22 +26,22 @@ export function SearchProfileCard({
 }: SearchProfileCardProps) {
   return (
     <div
-      className={`bg-white rounded-xl border p-5 transition-all hover:shadow-md ${
-        profile.isDefault ? 'border-blue-500 ring-2 ring-blue-100' : 'border-gray-200'
+      className={`bg-card rounded-xl border p-5 transition-all hover:shadow-md ${
+        profile.isDefault ? 'border-action ring-2 ring-accent-soft' : 'border-line'
       }`}
     >
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-2">
-          <h3 className="font-semibold text-gray-900">{profile.name}</h3>
+          <h3 className="font-semibold text-ink">{profile.name}</h3>
           {profile.isDefault && (
-            <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-medium">
+            <span className="text-xs bg-accent-soft text-action px-2 py-0.5 rounded-full font-medium">
               Active
             </span>
           )}
         </div>
       </div>
 
-      <div className="space-y-2 text-sm text-gray-600 mb-4">
+      <div className="space-y-2 text-sm text-muted mb-4">
         {profile.locations.length > 0 && (
           <div className="flex items-center gap-2">
             <span>📍</span>
@@ -74,10 +74,7 @@ export function SearchProfileCard({
             <span>🛠</span>
             <div className="flex flex-wrap gap-1">
               {profile.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="bg-gray-100 text-gray-700 px-2 py-0.5 rounded text-xs"
-                >
+                <span key={skill} className="bg-surface text-ink px-2 py-0.5 rounded text-xs">
                   {skill}
                 </span>
               ))}
@@ -88,17 +85,17 @@ export function SearchProfileCard({
         {profile.notes && (
           <div className="flex items-start gap-2">
             <span>📝</span>
-            <span className="text-gray-500">{profile.notes}</span>
+            <span className="text-muted">{profile.notes}</span>
           </div>
         )}
       </div>
 
-      <div className="flex items-center gap-2 pt-3 border-t border-gray-100">
+      <div className="flex items-center gap-2 pt-3 border-t border-line">
         {!profile.isDefault && (
           <button
             onClick={() => onSetDefault(profile.id)}
             disabled={isLoading}
-            className="text-xs text-blue-600 hover:text-blue-700 font-medium disabled:opacity-50"
+            className="text-xs text-action underline-offset-4 hover:underline font-medium disabled:opacity-50"
           >
             Set as Active
           </button>
@@ -106,7 +103,7 @@ export function SearchProfileCard({
         <button
           onClick={() => onEdit(profile)}
           disabled={isLoading}
-          className="text-xs text-gray-600 hover:text-gray-700 font-medium disabled:opacity-50 ml-auto"
+          className="text-xs text-muted hover:text-ink font-medium disabled:opacity-50 ml-auto"
         >
           Edit
         </button>

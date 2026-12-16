@@ -29,15 +29,15 @@ export function ApplicationCard({ application }: ApplicationCardProps) {
   }
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-md transition-shadow">
+    <div className="bg-card rounded-xl border border-line p-6 hover:shadow-md transition-shadow">
       <div className="flex justify-between items-start">
         <Link href={`/dashboard/applications/${application.id}`} className="flex-1">
-          <h3 className="text-lg font-semibold text-gray-900 hover:text-blue-600">
+          <h3 className="text-lg font-semibold text-ink hover:text-action">
             {application.job.title}
           </h3>
-          <p className="text-gray-700">{application.job.company}</p>
+          <p className="text-ink">{application.job.company}</p>
           {application.job.location && (
-            <p className="text-sm text-gray-600 mt-1">{application.job.location}</p>
+            <p className="text-sm text-muted mt-1">{application.job.location}</p>
           )}
         </Link>
 
@@ -51,7 +51,7 @@ export function ApplicationCard({ application }: ApplicationCardProps) {
           value={status}
           onChange={(e) => handleStatusChange(e.target.value)}
           disabled={isUpdating}
-          className="text-sm border border-gray-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          className="text-sm border border-line-strong rounded-lg px-3 py-1.5 focus:border-action"
         >
           {STATUS_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
@@ -68,7 +68,7 @@ export function ApplicationCard({ application }: ApplicationCardProps) {
         </button>
       </div>
 
-      <p className="mt-3 text-xs text-gray-500">
+      <p className="mt-3 text-xs text-muted">
         Applied {new Date(application.createdAt).toLocaleDateString()}
       </p>
     </div>

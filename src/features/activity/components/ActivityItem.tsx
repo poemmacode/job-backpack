@@ -26,9 +26,7 @@ export function ActivityItem({ activity, isLast = false }: ActivityItemProps) {
   return (
     <div className="relative flex gap-4">
       {/* Timeline line */}
-      {!isLast && (
-        <div className="absolute left-5 top-10 bottom-0 w-0.5 bg-gray-200" />
-      )}
+      {!isLast && <div className="absolute left-5 top-10 bottom-0 w-0.5 bg-surface" />}
 
       {/* Icon */}
       <div
@@ -38,21 +36,14 @@ export function ActivityItem({ activity, isLast = false }: ActivityItemProps) {
       </div>
 
       {/* Content */}
-      <Link
-        href={activity.href}
-        className="flex-1 pb-8 group"
-      >
-        <div className="bg-white border border-gray-200 rounded-lg p-4 group-hover:border-gray-300 transition-colors">
+      <Link href={activity.href} className="flex-1 pb-8 group">
+        <div className="bg-card border border-line rounded-lg p-4 group-hover:border-line-strong transition-colors">
           <div className="flex items-start justify-between gap-2">
             <div className="flex-1 min-w-0">
-              <p className={`text-sm font-medium ${config.color}`}>
-                {activity.title}
-              </p>
-              <p className="text-sm text-gray-600 mt-0.5 truncate">
-                {activity.description}
-              </p>
+              <p className={`text-sm font-medium ${config.color}`}>{activity.title}</p>
+              <p className="text-sm text-muted mt-0.5 truncate">{activity.description}</p>
             </div>
-            <span className="text-xs text-gray-500 whitespace-nowrap">
+            <span className="text-xs text-muted whitespace-nowrap">
               {getTimeAgo(activity.timestamp)}
             </span>
           </div>

@@ -59,7 +59,7 @@ export function NoteSection({ applicationId, initialNotes }: NoteSectionProps) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-gray-900">Notes ({notes.length})</h3>
+        <h3 className="text-lg font-semibold text-ink">Notes ({notes.length})</h3>
       </div>
 
       <NoteForm applicationId={applicationId} onNoteCreated={handleNoteCreated} />
@@ -72,7 +72,7 @@ export function NoteSection({ applicationId, initialNotes }: NoteSectionProps) {
       />
 
       {isPending ? (
-        <div className="text-center py-8 text-gray-500 text-sm">Loading notes...</div>
+        <div className="text-center py-8 text-muted text-sm">Loading notes...</div>
       ) : (
         <NoteList
           notes={notes}

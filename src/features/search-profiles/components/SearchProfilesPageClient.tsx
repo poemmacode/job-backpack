@@ -5,7 +5,13 @@ import { SearchProfile } from '../types/search-profiles';
 import { SearchProfileList } from './SearchProfileList';
 import { SearchProfileForm } from './SearchProfileForm';
 import { DeleteProfileDialog } from './DeleteProfileDialog';
-import { createProfile, updateProfile, deleteProfile, setAsDefault } from '../actions/search-profiles';
+import {
+  createProfile,
+  updateProfile,
+  deleteProfile,
+  setAsDefault,
+} from '../actions/search-profiles';
+import { buttonClassName } from '@/components/Button';
 
 interface SearchProfilesPageClientProps {
   initialProfiles: SearchProfile[];
@@ -80,13 +86,10 @@ export function SearchProfilesPageClient({ initialProfiles }: SearchProfilesPage
     <>
       <div className="flex justify-between items-center mb-6">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Search Profiles</h1>
-          <p className="text-gray-600 mt-1">Define your job search preferences</p>
+          <h1 className="text-3xl font-bold text-ink">Search Profiles</h1>
+          <p className="text-muted mt-1">Define your job search preferences</p>
         </div>
-        <button
-          onClick={handleCreate}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
-        >
+        <button onClick={handleCreate} className={buttonClassName({ size: 'sm' })}>
           + New Profile
         </button>
       </div>

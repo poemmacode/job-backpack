@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { resetPassword } from '../actions/auth';
 import { AuthFormWrapper } from './AuthFormWrapper';
 import type { AuthState } from '../types';
+import { buttonClassName } from '@/components/Button';
 
 export function ForgotPasswordForm() {
   const [state, formAction, isPending] = useActionState(
@@ -21,7 +22,7 @@ export function ForgotPasswordForm() {
     >
       <form action={formAction} className="mt-8 space-y-6">
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+          <label htmlFor="email" className="block text-sm font-medium text-ink">
             Email
           </label>
           <input
@@ -30,7 +31,7 @@ export function ForgotPasswordForm() {
             type="email"
             autoComplete="email"
             required
-            className="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900 placeholder-gray-500"
+            className="mt-1 block w-full px-4 py-3 border border-line-strong rounded-lg shadow-sm focus:border-action text-ink placeholder:text-muted"
             placeholder="you@example.com"
           />
           {state?.error?.email && (
@@ -44,17 +45,16 @@ export function ForgotPasswordForm() {
           </div>
         )}
 
-        <button
-          type="submit"
-          disabled={isPending}
-          className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
-        >
+        <button type="submit" disabled={isPending} className={buttonClassName({ fullWidth: true })}>
           {isPending ? 'Sending...' : 'Send reset link'}
         </button>
 
-        <p className="text-center text-sm text-gray-600">
+        <p className="text-center text-sm text-muted">
           Remember your password?{' '}
-          <Link href="/login" className="font-medium text-blue-600 hover:text-blue-500">
+          <Link
+            href="/login"
+            className="font-medium text-action underline-offset-4 hover:underline"
+          >
             Sign in
           </Link>
         </p>

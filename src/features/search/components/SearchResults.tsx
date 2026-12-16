@@ -78,8 +78,8 @@ export function SearchResults({
 
   if (isLoading) {
     return (
-      <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
-        <div className="p-4 text-center text-gray-500 text-sm">Searching...</div>
+      <div className="absolute top-full left-0 right-0 mt-2 bg-card border border-line rounded-lg shadow-lg z-50">
+        <div className="p-4 text-center text-muted text-sm">Searching...</div>
       </div>
     );
   }
@@ -89,11 +89,11 @@ export function SearchResults({
   }
 
   return (
-    <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg z-50 max-h-96 overflow-y-auto">
+    <div className="absolute top-full left-0 right-0 mt-2 bg-card border border-line rounded-lg shadow-lg z-50 max-h-96 overflow-y-auto">
       {results.jobs.length > 0 && (
         <div>
-          <div className="px-4 py-2 bg-gray-50 border-b border-gray-100">
-            <span className="text-xs font-medium text-gray-500 uppercase">
+          <div className="px-4 py-2 bg-ground border-b border-line">
+            <span className="text-xs font-medium text-muted uppercase">
               Jobs ({results.jobs.length})
             </span>
           </div>
@@ -114,15 +114,13 @@ export function SearchResults({
 
       {results.applications.length > 0 && (
         <div>
-          <div className="px-4 py-2 bg-gray-50 border-b border-gray-100">
-            <span className="text-xs font-medium text-gray-500 uppercase">
+          <div className="px-4 py-2 bg-ground border-b border-line">
+            <span className="text-xs font-medium text-muted uppercase">
               Applications ({results.applications.length})
             </span>
           </div>
           {results.applications.map((app) => {
-            const index = flatResults.findIndex(
-              (r) => r.id === app.id && r.type === 'application'
-            );
+            const index = flatResults.findIndex((r) => r.id === app.id && r.type === 'application');
             return (
               <SearchResultItem
                 key={app.id}
@@ -138,8 +136,8 @@ export function SearchResults({
 
       {results.notes.length > 0 && (
         <div>
-          <div className="px-4 py-2 bg-gray-50 border-b border-gray-100">
-            <span className="text-xs font-medium text-gray-500 uppercase">
+          <div className="px-4 py-2 bg-ground border-b border-line">
+            <span className="text-xs font-medium text-muted uppercase">
               Notes ({results.notes.length})
             </span>
           </div>
@@ -160,8 +158,8 @@ export function SearchResults({
 
       {results.recruiters.length > 0 && (
         <div>
-          <div className="px-4 py-2 bg-gray-50 border-b border-gray-100">
-            <span className="text-xs font-medium text-gray-500 uppercase">
+          <div className="px-4 py-2 bg-ground border-b border-line">
+            <span className="text-xs font-medium text-muted uppercase">
               Recruiters ({results.recruiters.length})
             </span>
           </div>

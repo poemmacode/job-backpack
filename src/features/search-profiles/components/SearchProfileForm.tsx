@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { SearchProfile, SearchProfileFormData, WorkType } from '../types/search-profiles';
+import { buttonClassName } from '@/components/Button';
 
 interface SearchProfileFormProps {
   profile: SearchProfile | null;
@@ -62,23 +63,20 @@ export function SearchProfileForm({
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto">
+      <div className="bg-card rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-semibold text-gray-900">
+            <h2 className="text-xl font-semibold text-ink">
               {profile ? 'Edit Profile' : 'New Search Profile'}
             </h2>
-            <button
-              onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 text-2xl leading-none"
-            >
+            <button onClick={onClose} className="text-muted hover:text-ink text-2xl leading-none">
               ×
             </button>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-ink mb-1">
                 Name <span className="text-red-500">*</span>
               </label>
               <input
@@ -86,13 +84,13 @@ export function SearchProfileForm({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g., Remote Backend Developer"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                className="w-full px-3 py-2 border border-line-strong rounded-lg focus:border-action"
                 disabled={isLoading}
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-ink mb-1">
                 Locations (comma separated)
               </label>
               <input
@@ -100,13 +98,13 @@ export function SearchProfileForm({
                 value={locations}
                 onChange={(e) => setLocations(e.target.value)}
                 placeholder="e.g., Remote, US, Europe"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                className="w-full px-3 py-2 border border-line-strong rounded-lg focus:border-action"
                 disabled={isLoading}
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Work Type</label>
+              <label className="block text-sm font-medium text-ink mb-2">Work Type</label>
               <div className="flex flex-wrap gap-2">
                 {WORK_TYPES.map((type) => (
                   <button
@@ -115,8 +113,8 @@ export function SearchProfileForm({
                     onClick={() => setWorkType(workType === type.value ? '' : type.value)}
                     className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                       workType === type.value
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                        ? 'bg-action text-white'
+                        : 'bg-surface text-ink hover:bg-line'
                     }`}
                     disabled={isLoading}
                   >
@@ -128,35 +126,31 @@ export function SearchProfileForm({
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Min Salary
-                </label>
+                <label className="block text-sm font-medium text-ink mb-1">Min Salary</label>
                 <input
                   type="number"
                   value={salaryMin}
                   onChange={(e) => setSalaryMin(e.target.value)}
                   placeholder="e.g., 80000"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                  className="w-full px-3 py-2 border border-line-strong rounded-lg focus:border-action"
                   disabled={isLoading}
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Max Salary
-                </label>
+                <label className="block text-sm font-medium text-ink mb-1">Max Salary</label>
                 <input
                   type="number"
                   value={salaryMax}
                   onChange={(e) => setSalaryMax(e.target.value)}
                   placeholder="e.g., 120000"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                  className="w-full px-3 py-2 border border-line-strong rounded-lg focus:border-action"
                   disabled={isLoading}
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-ink mb-1">
                 Skills (comma separated)
               </label>
               <input
@@ -164,19 +158,19 @@ export function SearchProfileForm({
                 value={skills}
                 onChange={(e) => setSkills(e.target.value)}
                 placeholder="e.g., React, Node.js, TypeScript"
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                className="w-full px-3 py-2 border border-line-strong rounded-lg focus:border-action"
                 disabled={isLoading}
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+              <label className="block text-sm font-medium text-ink mb-1">Notes</label>
               <textarea
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="e.g., Prefer startups, flexible hours"
                 rows={3}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none resize-none"
+                className="w-full px-3 py-2 border border-line-strong rounded-lg focus:border-action resize-none"
                 disabled={isLoading}
               />
             </div>
@@ -188,14 +182,18 @@ export function SearchProfileForm({
                 type="button"
                 onClick={onClose}
                 disabled={isLoading}
-                className="flex-1 px-4 py-2 border border-gray-300 rounded-lg text-gray-700 font-medium hover:bg-gray-50 disabled:opacity-50"
+                className={buttonClassName({
+                  variant: 'secondary',
+                  size: 'sm',
+                  className: 'flex-1',
+                })}
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isLoading}
-                className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 disabled:opacity-50"
+                className={buttonClassName({ size: 'sm', className: 'flex-1' })}
               >
                 {isLoading ? 'Saving...' : 'Save Profile'}
               </button>

@@ -30,9 +30,7 @@ export function ActivityFilters({ selectedType, onTypeChange }: ActivityFiltersP
             type="button"
             onClick={() => onTypeChange(option.value)}
             className={`px-3 py-1.5 text-sm font-medium rounded-full transition-colors ${
-              isSelected
-                ? 'bg-gray-900 text-white'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              isSelected ? 'bg-action text-white' : 'bg-surface text-ink hover:bg-line'
             }`}
           >
             {config && <span className="mr-1">{config.icon}</span>}

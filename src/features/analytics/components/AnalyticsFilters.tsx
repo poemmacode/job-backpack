@@ -24,8 +24,8 @@ export function AnalyticsFilters({ selected, onChange }: AnalyticsFiltersProps) 
           onClick={() => onChange(option.value)}
           className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
             selected === option.value
-              ? 'bg-blue-600 text-white'
-              : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'
+              ? 'bg-action text-white'
+              : 'bg-card text-ink border border-line hover:bg-ground'
           }`}
         >
           {option.label}

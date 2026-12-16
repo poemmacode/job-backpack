@@ -24,13 +24,13 @@ export default async function ApplicationDashboardPage() {
   ]);
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-20">
+    <div className="min-h-screen bg-ground pt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <h1 className="text-3xl font-bold text-gray-900">Application Dashboard</h1>
-        <p className="mt-2 text-gray-700">Overview of your job application progress</p>
+        <h1 className="text-3xl font-bold text-ink">Application Dashboard</h1>
+        <p className="mt-2 text-ink">Overview of your job application progress</p>
 
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <MetricCard title="Total Applications" value={metrics.total} color="text-blue-600" />
+          <MetricCard title="Total Applications" value={metrics.total} color="text-action" />
           <MetricCard
             title="Interviews"
             value={metrics.byStatus['interview'] || 0}

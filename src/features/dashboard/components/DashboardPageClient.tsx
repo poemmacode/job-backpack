@@ -28,26 +28,14 @@ export function DashboardPageClient({
   return (
     <>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <MetricCard
-          title="Total Jobs"
-          value={metrics.totalJobs}
-          color="text-blue-600"
-        />
-        <MetricCard
-          title="Applications"
-          value={metrics.totalApplications}
-          color="text-purple-600"
-        />
+        <MetricCard title="Total Jobs" value={metrics.totalJobs} color="text-action" />
+        <MetricCard title="Applications" value={metrics.totalApplications} color="text-amber-700" />
         <MetricCard
           title="Interviews"
           value={metrics.byStatus['interview'] || 0}
           color="text-yellow-600"
         />
-        <MetricCard
-          title="Offers"
-          value={metrics.byStatus['offer'] || 0}
-          color="text-green-600"
-        />
+        <MetricCard title="Offers" value={metrics.byStatus['offer'] || 0} color="text-green-600" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { login } from '../actions/auth';
 import { AuthFormWrapper } from './AuthFormWrapper';
 import type { AuthState } from '../types';
+import { buttonClassName } from '@/components/Button';
 
 export function LoginForm() {
   const [state, formAction, isPending] = useActionState(
@@ -19,7 +20,7 @@ export function LoginForm() {
       <form action={formAction} className="mt-8 space-y-6">
         <div className="space-y-4">
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="email" className="block text-sm font-medium text-ink">
               Email
             </label>
             <input
@@ -28,7 +29,7 @@ export function LoginForm() {
               type="email"
               autoComplete="email"
               required
-              className="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900 placeholder-gray-500"
+              className="mt-1 block w-full px-4 py-3 border border-line-strong rounded-lg shadow-sm focus:border-action text-ink placeholder:text-muted"
               placeholder="you@example.com"
             />
             {state?.error?.email && (
@@ -36,7 +37,7 @@ export function LoginForm() {
             )}
           </div>
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="password" className="block text-sm font-medium text-ink">
               Password
             </label>
             <input
@@ -45,7 +46,7 @@ export function LoginForm() {
               type="password"
               autoComplete="current-password"
               required
-              className="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900 placeholder-gray-500"
+              className="mt-1 block w-full px-4 py-3 border border-line-strong rounded-lg shadow-sm focus:border-action text-ink placeholder:text-muted"
               placeholder="••••••••"
             />
             {state?.error?.password && (
@@ -55,22 +56,24 @@ export function LoginForm() {
         </div>
 
         <div className="flex items-center justify-end">
-          <Link href="/forgot-password" className="text-sm text-blue-600 hover:text-blue-500">
+          <Link
+            href="/forgot-password"
+            className="text-sm text-action underline-offset-4 hover:underline"
+          >
             Forgot your password?
           </Link>
         </div>
 
-        <button
-          type="submit"
-          disabled={isPending}
-          className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
-        >
+        <button type="submit" disabled={isPending} className={buttonClassName({ fullWidth: true })}>
           {isPending ? 'Signing in...' : 'Sign in'}
         </button>
 
-        <p className="text-center text-sm text-gray-600">
+        <p className="text-center text-sm text-muted">
           Don&apos;t have an account?{' '}
-          <Link href="/signup" className="font-medium text-blue-600 hover:text-blue-500">
+          <Link
+            href="/signup"
+            className="font-medium text-action underline-offset-4 hover:underline"
+          >
             Sign up
           </Link>
         </p>

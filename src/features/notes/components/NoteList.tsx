@@ -12,7 +12,7 @@ interface NoteListProps {
 export function NoteList({ notes, onNoteUpdated, onNoteDeleted }: NoteListProps) {
   if (notes.length === 0) {
     return (
-      <div className="text-center py-8 text-gray-500 text-sm">
+      <div className="text-center py-8 text-muted text-sm">
         No notes yet. Add your first note above.
       </div>
     );

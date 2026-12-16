@@ -10,7 +10,7 @@ export function ResumeVersionBadge({ resumeVersion }: ResumeVersionBadgeProps) {
   }
 
   return (
-    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-accent-soft text-action">
       <svg
         className="mr-1.5 h-3 w-3"
         fill="none"

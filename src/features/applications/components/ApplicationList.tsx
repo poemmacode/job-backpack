@@ -12,8 +12,8 @@ export function ApplicationList({ applications, hasFilters }: ApplicationListPro
   if (applications.length === 0 && hasFilters) {
     return (
       <div className="text-center py-12">
-        <p className="text-gray-600 text-lg">No applications match your filters</p>
-        <p className="text-gray-500 mt-2">Try adjusting your filters</p>
+        <p className="text-muted text-lg">No applications match your filters</p>
+        <p className="text-muted mt-2">Try adjusting your filters</p>
       </div>
     );
   }
@@ -21,8 +21,8 @@ export function ApplicationList({ applications, hasFilters }: ApplicationListPro
   if (applications.length === 0) {
     return (
       <div className="text-center py-12">
-        <p className="text-gray-600 text-lg">No applications yet</p>
-        <p className="text-gray-500 mt-2">Apply to a job to get started</p>
+        <p className="text-muted text-lg">No applications yet</p>
+        <p className="text-muted mt-2">Apply to a job to get started</p>
       </div>
     );
   }

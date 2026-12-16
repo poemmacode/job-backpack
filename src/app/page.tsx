@@ -1,20 +1,48 @@
-import { Navbar } from '@/components/Navbar';
-import { Hero, TargetAudience, Features, HowItWorks, Footer } from '@/features/landing';
+import type { Metadata } from 'next';
+import Script from 'next/script';
+import {
+  LandingNav,
+  Hero,
+  TrackerSection,
+  ResumesSection,
+  FollowUpSection,
+  AnalyticsSection,
+  ExtensionSection,
+  QuestionsSection,
+  ClosingFooter,
+  getMainAction,
+} from '@/features/landing';
 import { getUser } from '@/features/auth/hooks/useAuth';
+import '@/features/landing/landing.css';
+
+// taste-skill page metas (Feature 041): the page type and the site kind the checks read.
+export const metadata: Metadata = {
+  other: {
+    'page-type': 'software',
+    'site-kind': 'software',
+  },
+};
 
 export default async function Home() {
   const user = await getUser();
+  const signedIn = Boolean(user);
+  const action = getMainAction(signedIn);
 
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar user={user} />
-      <main>
-        <Hero />
-        <TargetAudience />
-        <Features />
-        <HowItWorks />
+    <>
+      <LandingNav action={action} signedIn={signedIn} />
+      <main id="top">
+        <Hero action={action} />
+        <TrackerSection />
+        <ResumesSection />
+        <FollowUpSection />
+        <AnalyticsSection />
+        <ExtensionSection />
+        <QuestionsSection />
       </main>
-      <Footer />
-    </div>
+      <ClosingFooter action={action} signedIn={signedIn} />
+      {/* the dealt moment's loader (public/assets/moments): mounts every [data-moment] on the page */}
+      <Script type="module" src="/assets/moments/moments.js" strategy="afterInteractive" />
+    </>
   );
 }

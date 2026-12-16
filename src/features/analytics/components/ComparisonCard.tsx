@@ -13,17 +13,14 @@ export function ComparisonCard({ label, comparison, suffix = '' }: ComparisonCar
 
   const directionIcon = direction === 'up' ? '↑' : direction === 'down' ? '↓' : '→';
   const directionColor =
-    direction === 'up'
-      ? 'text-green-600'
-      : direction === 'down'
-        ? 'text-red-600'
-        : 'text-gray-500';
+    direction === 'up' ? 'text-green-600' : direction === 'down' ? 'text-red-600' : 'text-muted';
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-4">
-      <p className="text-sm text-gray-600">{label}</p>
-      <p className="text-2xl font-bold text-gray-900 mt-1">
-        {comparison.current}{suffix}
+    <div className="bg-card rounded-xl border border-line p-4">
+      <p className="text-sm text-muted">{label}</p>
+      <p className="text-2xl font-bold text-ink mt-1">
+        {comparison.current}
+        {suffix}
       </p>
       <p className={`text-xs mt-1 ${directionColor}`}>
         {directionIcon} {Math.abs(changePercent)}% vs previous period

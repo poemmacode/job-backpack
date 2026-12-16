@@ -5,6 +5,7 @@ import { getActivitiesAction } from '../actions/activities';
 import { ActivityItem } from './ActivityItem';
 import { ActivityFilters } from './ActivityFilters';
 import type { Activity, ActivityType } from '../types';
+import { buttonClassName } from '@/components/Button';
 
 interface ActivityTimelineProps {
   initialActivities: Activity[];
@@ -45,7 +46,7 @@ export function ActivityTimeline({ initialActivities, initialHasMore }: Activity
   if (activities.length === 0 && !isPending) {
     return (
       <div className="text-center py-12">
-        <p className="text-gray-500">No activity yet. Start by adding a job!</p>
+        <p className="text-muted">No activity yet. Start by adding a job!</p>
       </div>
     );
   }
@@ -57,7 +58,7 @@ export function ActivityTimeline({ initialActivities, initialHasMore }: Activity
       <div className="relative">
         {isPending && activities.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-gray-500">Loading...</p>
+            <p className="text-muted">Loading...</p>
           </div>
         )}
 
@@ -76,7 +77,7 @@ export function ActivityTimeline({ initialActivities, initialHasMore }: Activity
             type="button"
             onClick={handleLoadMore}
             disabled={isPending}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 disabled:opacity-50"
+            className={buttonClassName({ variant: 'secondary', size: 'sm' })}
           >
             {isPending ? 'Loading...' : 'Load More'}
           </button>

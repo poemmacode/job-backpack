@@ -1,9 +1,5 @@
 export type ActivityType =
-  | 'status_change'
-  | 'note_created'
-  | 'attachment_uploaded'
-  | 'recruiter_associated'
-  | 'job_created';
+  'status_change' | 'note_created' | 'attachment_uploaded' | 'recruiter_associated' | 'job_created';
 
 export interface Activity {
   id: string;
@@ -32,8 +28,8 @@ export const ACTIVITY_TYPE_CONFIG: Record<
 > = {
   status_change: {
     icon: '📋',
-    color: 'text-blue-600',
-    bgColor: 'bg-blue-100',
+    color: 'text-action',
+    bgColor: 'bg-accent-soft',
     label: 'Status Change',
   },
   note_created: {
@@ -44,8 +40,8 @@ export const ACTIVITY_TYPE_CONFIG: Record<
   },
   attachment_uploaded: {
     icon: '📎',
-    color: 'text-purple-600',
-    bgColor: 'bg-purple-100',
+    color: 'text-amber-700',
+    bgColor: 'bg-amber-100',
     label: 'Attachment',
   },
   recruiter_associated: {
@@ -56,8 +52,8 @@ export const ACTIVITY_TYPE_CONFIG: Record<
   },
   job_created: {
     icon: '💼',
-    color: 'text-indigo-600',
-    bgColor: 'bg-indigo-100',
+    color: 'text-teal-700',
+    bgColor: 'bg-teal-100',
     label: 'Job Created',
   },
 };

@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { updateApplicationStatusAction } from '@/features/applications/actions/applications';
 import { getValidTransitions } from '@/features/applications/utils/status-transitions';
+import { buttonClassName } from '@/components/Button';
 
 interface StatusUpdateButtonProps {
   applicationId: string;
@@ -65,10 +66,10 @@ export function StatusUpdateButton({ applicationId, currentStatus }: StatusUpdat
           type="button"
           onClick={() => setIsOpen(!isOpen)}
           disabled={isPending}
-          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50"
+          className={buttonClassName({ variant: 'secondary', size: 'sm' })}
         >
           {isPending ? (
-            <span className="animate-spin h-4 w-4 border-2 border-gray-300 border-t-blue-600 rounded-full" />
+            <span className="animate-spin h-4 w-4 border-2 border-line-strong border-t-action rounded-full" />
           ) : (
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path
@@ -86,15 +87,15 @@ export function StatusUpdateButton({ applicationId, currentStatus }: StatusUpdat
         </button>
 
         {isOpen && (
-          <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-10">
+          <div className="absolute right-0 mt-2 w-48 bg-card border border-line rounded-lg shadow-lg z-10">
             <div className="py-1">
               {validTransitions.map((status) => (
                 <button
                   key={status}
                   type="button"
                   onClick={() => handleStatusClick(status)}
-                  className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 flex items-center justify-between ${
-                    DANGER_STATUSES.includes(status) ? 'text-red-600' : 'text-gray-700'
+                  className={`w-full text-left px-4 py-2 text-sm hover:bg-ground flex items-center justify-between ${
+                    DANGER_STATUSES.includes(status) ? 'text-red-600' : 'text-ink'
                   }`}
                 >
                   <span>{STATUS_LABELS[status]}</span>
@@ -117,23 +118,23 @@ export function StatusUpdateButton({ applicationId, currentStatus }: StatusUpdat
 
       {confirmStatus && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-white rounded-xl p-6 max-w-sm mx-4 shadow-xl">
-            <h3 className="text-lg font-semibold text-gray-900">Confirm Status Change</h3>
-            <p className="mt-2 text-gray-600">
+          <div className="bg-card rounded-xl p-6 max-w-sm mx-4 shadow-xl">
+            <h3 className="text-lg font-semibold text-ink">Confirm Status Change</h3>
+            <p className="mt-2 text-muted">
               Change to &quot;{STATUS_LABELS[confirmStatus]}&quot;? This action cannot be undone.
             </p>
             <div className="mt-4 flex gap-3 justify-end">
               <button
                 type="button"
                 onClick={() => setConfirmStatus(null)}
-                className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200"
+                className={buttonClassName({ variant: 'secondary', size: 'sm' })}
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleConfirm}
-                className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700"
+                className={buttonClassName({ variant: 'danger', size: 'sm' })}
               >
                 Confirm
               </button>

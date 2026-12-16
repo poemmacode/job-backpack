@@ -22,9 +22,7 @@ export function NoteFilters({
           type="button"
           onClick={() => onTypeChange('all')}
           className={`px-3 py-1 text-xs font-medium rounded-full transition-colors ${
-            selectedType === 'all'
-              ? 'bg-gray-700 text-white'
-              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+            selectedType === 'all' ? 'bg-action text-white' : 'bg-surface text-muted hover:bg-line'
           }`}
         >
           All
@@ -35,9 +33,7 @@ export function NoteFilters({
             type="button"
             onClick={() => onTypeChange(type.value)}
             className={`px-3 py-1 text-xs font-medium rounded-full transition-colors ${
-              selectedType === type.value
-                ? type.color
-                : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+              selectedType === type.value ? type.color : 'bg-surface text-muted hover:bg-line'
             }`}
           >
             {type.label}
@@ -49,7 +45,7 @@ export function NoteFilters({
         placeholder="Search notes..."
         value={searchQuery}
         onChange={(e) => onSearchChange(e.target.value)}
-        className="px-3 py-1.5 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:w-64 text-gray-900 placeholder-gray-500"
+        className="px-3 py-1.5 text-sm border border-line-strong rounded-lg focus:border-action sm:w-64 text-ink placeholder:text-muted"
       />
     </div>
   );

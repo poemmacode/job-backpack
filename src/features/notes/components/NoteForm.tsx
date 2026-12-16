@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { createNoteAction } from '../actions/notes';
 import { NOTE_TYPES, type NoteType } from '../types';
+import { buttonClassName } from '@/components/Button';
 
 interface NoteFormProps {
   applicationId: string;
@@ -27,7 +28,7 @@ export function NoteForm({ applicationId, onNoteCreated }: NoteFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-gray-50 rounded-lg p-4">
+    <form onSubmit={handleSubmit} className="bg-ground rounded-lg p-4">
       <div className="flex gap-2 mb-3">
         {NOTE_TYPES.map((noteType) => (
           <button
@@ -35,9 +36,7 @@ export function NoteForm({ applicationId, onNoteCreated }: NoteFormProps) {
             type="button"
             onClick={() => setType(noteType.value)}
             className={`px-3 py-1 text-xs font-medium rounded-full transition-colors ${
-              type === noteType.value
-                ? noteType.color
-                : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+              type === noteType.value ? noteType.color : 'bg-surface text-muted hover:bg-line'
             }`}
           >
             {noteType.label}
@@ -50,12 +49,12 @@ export function NoteForm({ applicationId, onNoteCreated }: NoteFormProps) {
           onChange={(e) => setContent(e.target.value)}
           placeholder="Write your note..."
           rows={2}
-          className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none text-gray-900 placeholder-gray-500"
+          className="flex-1 px-3 py-2 text-sm border border-line-strong rounded-lg focus:border-action resize-none text-ink placeholder:text-muted"
         />
         <button
           type="submit"
           disabled={isPending || !content.trim()}
-          className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed self-end"
+          className={buttonClassName({ size: 'sm', className: 'self-end' })}
         >
           {isPending ? 'Adding...' : 'Add'}
         </button>

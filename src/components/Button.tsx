@@ -1,33 +1,63 @@
 import { ButtonHTMLAttributes, ReactNode } from 'react';
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline';
-  size?: 'sm' | 'md' | 'lg';
-  children: ReactNode;
+export type ButtonVariant = 'primary' | 'secondary' | 'danger';
+export type ButtonSize = 'sm' | 'md' | 'lg';
+
+interface ButtonStyleOptions {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  fullWidth?: boolean;
+  /** the drawn arrow after the label: only on actions that lead somewhere */
+  arrow?: boolean;
+  className?: string;
 }
 
-const variantStyles = {
-  primary: 'bg-blue-600 text-white hover:bg-blue-700',
-  secondary: 'bg-gray-100 text-gray-900 hover:bg-gray-200',
-  outline: 'border-2 border-blue-600 text-blue-600 hover:bg-blue-50',
-};
+/**
+ * The one source of button styles (Feature 041). <Button> uses it, and links that look like a
+ * button take the same classes through it. Hover, press and focus come from the motion layer
+ * (public/assets/motion) and globals.css; never add colour or transform utilities here.
+ */
+export function buttonClassName({
+  variant = 'primary',
+  size = 'md',
+  fullWidth = false,
+  arrow = false,
+  className = '',
+}: ButtonStyleOptions = {}) {
+  return [
+    'btn',
+    `btn--${variant}`,
+    size === 'sm' ? 'btn--sm' : '',
+    arrow ? 'btn--go' : '',
+    fullWidth ? 'w-full' : '',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
 
-const sizeStyles = {
-  sm: 'px-4 py-2 text-sm',
-  md: 'px-6 py-3 text-base',
-  lg: 'px-8 py-4 text-lg',
-};
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant | 'outline';
+  size?: ButtonSize;
+  fullWidth?: boolean;
+  arrow?: boolean;
+  children: ReactNode;
+}
 
 export function Button({
   variant = 'primary',
   size = 'md',
+  fullWidth = false,
+  arrow = false,
   className = '',
   children,
   ...props
 }: ButtonProps) {
+  // 'outline' is kept for existing callers; it is the system's secondary.
+  const resolved: ButtonVariant = variant === 'outline' ? 'secondary' : variant;
   return (
     <button
-      className={`inline-flex items-center justify-center rounded-lg font-semibold transition-colors ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
+      className={buttonClassName({ variant: resolved, size, fullWidth, arrow, className })}
       {...props}
     >
       {children}
