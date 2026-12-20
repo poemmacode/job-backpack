@@ -6,5 +6,6 @@ export { FollowUpSection } from './components/FollowUpSection';
 export { AnalyticsSection } from './components/AnalyticsSection';
 export { ExtensionSection } from './components/ExtensionSection';
 export { QuestionsSection } from './components/QuestionsSection';
+export { SectionReveal } from './components/SectionReveal';
 export { ClosingFooter } from './components/ClosingFooter';
 export { getMainAction, LANDING_SECTIONS, type MainAction } from './main-action';

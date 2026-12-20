@@ -13,13 +13,16 @@ export function ClosingFooter({ action, signedIn }: { action: MainAction; signed
     >
       <div className="wrap">
         <div>
-          <h2 id="closing-h">Move your job search out of the spreadsheet</h2>
-          <p className="lp-closing__note">
+          <h2 id="closing-h" data-reveal="">
+            Move your job search out of the spreadsheet
+          </h2>
+          <p className="lp-closing__note" data-reveal="">
             Roles, resume versions, recruiters and notes in one account.
           </p>
           <Link
             className={buttonClassName({ arrow: true, className: 'btn--xl' })}
             href={action.href}
+            data-reveal=""
           >
             {action.label}
           </Link>

@@ -26,10 +26,15 @@ export function QuestionsSection() {
       <div className="wrap">
         <div className="lp-grid lp-split">
           <div className="lp-split__text">
-            <h2 id="questions-h">Questions</h2>
-            <p className="lp-sec__lede">What people ask before they move their list over.</p>
+            <h2 id="questions-h" data-reveal="">
+              Questions
+            </h2>
+            <p className="lp-sec__lede" data-reveal="">
+              What people ask before they move their list over.
+            </p>
             <div
               className="ui-panel lp-faq__panel"
+              data-reveal=""
               data-ui=""
               role="img"
               aria-label="The five application stages, the resume files an application takes and the browser the extension runs on"
@@ -69,7 +74,7 @@ export function QuestionsSection() {
           </div>
           <ul className="lp-faq" style={{ gridColumn: '7 / span 6' }}>
             {QUESTIONS.map((item) => (
-              <li key={item.q}>
+              <li key={item.q} data-reveal="">
                 <h3>{item.q}</h3>
                 <p>{item.a}</p>
               </li>

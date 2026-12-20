@@ -8,13 +8,15 @@ export function TrackerSection() {
     <section className="section lp-sec" id="tracker" aria-labelledby="tracker-h">
       <div className="wrap">
         <div className="lp-grid lp-head">
-          <h2 id="tracker-h">Every application and its history in one list</h2>
-          <p className="lp-sec__lede">
+          <h2 id="tracker-h" data-reveal="">
+            Every application and its history in one list
+          </h2>
+          <p className="lp-sec__lede" data-reveal="">
             Pick a role on the left. Job Backpack shows its stage, the date of each change, the
             resume you sent and your notes from every interview.
           </p>
         </div>
-        <div className="lp-fill">
+        <div className="lp-fill" data-reveal="">
           <div
             className="ui ui-app"
             role="img"

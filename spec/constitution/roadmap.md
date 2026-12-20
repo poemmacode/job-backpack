@@ -47,6 +47,7 @@
 | 040 | Public Feedback & Roadmap      | Growth         | Baja      | ⏳ Pendiente  |
 | 041 | UI Redesign (taste-skill)      | Foundation     | Alta      | ✅ Completado |
 | 042 | Landing Smooth Scroll          | Foundation     | Media     | ✅ Completado |
+| 043 | Landing Section Reveal         | Foundation     | Media     | ✅ Completado |
 
 
 ## Futuro

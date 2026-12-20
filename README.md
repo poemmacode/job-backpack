@@ -91,6 +91,12 @@ La interfaz sigue la skill `design-taste-frontend` (tasteskill 2.5). Lo que hay 
   instantáneo en los cambios de ruta. Los enlaces del panel móvil usan `scrollToSection()` (`scroll.ts`) porque el
   panel se desmonta en el mismo click. `useActiveSection()` marca con `aria-current="location"` el enlace de la
   sección visible. Con `prefers-reduced-motion` el salto es inmediato.
+- **Entrada de las secciones (Feature 043).** En la landing, cada elemento con `data-reveal` sube 16px y aparece
+  una sola vez al entrar en pantalla (`reveal.ts`, montado por `<SectionReveal />`; estados en `landing.css`), con
+  80ms entre los que entran juntos. Es una excepción, solo en la landing, a la regla de 041 "nothing moves because
+  the page scrolled" (el kit de `public/assets/motion/` no cambia). Hero y Analytics no llevan `data-reveal` porque
+  ya tienen su propia animación. Con reduced motion, `data-motion="off"`, sin JS o en una captura HeadlessChrome
+  (salvo `data-motion="live"`) no se oculta nada.
 - **Foco.** `globals.css` dibuja el anillo de foco (`:focus-visible`); no agregues `outline-none` ni
   `focus:outline-none`.
 

@@ -11,6 +11,7 @@ import {
   QuestionsSection,
   ClosingFooter,
   getMainAction,
+  SectionReveal,
 } from '@/features/landing';
 import { getUser } from '@/features/auth/hooks/useAuth';
 import '@/features/landing/landing.css';
@@ -41,6 +42,8 @@ export default async function Home() {
         <QuestionsSection />
       </main>
       <ClosingFooter action={action} signedIn={signedIn} />
+      {/* Feature 043: each section's content enters once as it scrolls into view */}
+      <SectionReveal />
       {/* the dealt moment's loader (public/assets/moments): mounts every [data-moment] on the page */}
       <Script type="module" src="/assets/moments/moments.js" strategy="afterInteractive" />
     </>

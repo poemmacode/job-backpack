@@ -8,17 +8,19 @@ export function ResumesSection() {
       <div className="wrap">
         <div className="lp-grid lp-split">
           <div className="lp-split__text">
-            <h2 id="resumes-h">Resume versions linked to each application</h2>
-            <p className="lp-sec__lede">
+            <h2 id="resumes-h" data-reveal="">
+              Resume versions linked to each application
+            </h2>
+            <p className="lp-sec__lede" data-reveal="">
               Upload each version once, tag it, and link it to the applications you send it with.
               When a recruiter calls back weeks later, the file is one click away.
             </p>
-            <ul className="lp-facts">
+            <ul className="lp-facts" data-reveal="">
               <li>PDF, DOC or DOCX, up to 10 MB each</li>
               <li>One default version for new applications</li>
             </ul>
           </div>
-          <div className="lp-frame lp-split__frame">
+          <div className="lp-frame lp-split__frame" data-reveal="">
             <div className="lp-frame__stage">
               <div
                 className="ui-panel"

@@ -7,17 +7,19 @@ export function ExtensionSection() {
       <div className="wrap">
         <div className="lp-grid lp-split">
           <div className="lp-split__text">
-            <h2 id="extension-h">Save a job post from Chrome in one click</h2>
-            <p className="lp-sec__lede">
+            <h2 id="extension-h" data-reveal="">
+              Save a job post from Chrome in one click
+            </h2>
+            <p className="lp-sec__lede" data-reveal="">
               Open a job post, press the Job Backpack button and the role is in your list with its
               title, description, location and link.
             </p>
-            <ul className="lp-facts">
+            <ul className="lp-facts" data-reveal="">
               <li>Works on any job board or careers page</li>
               <li>Chrome only for now</li>
             </ul>
           </div>
-          <div className="lp-frame lp-split__frame">
+          <div className="lp-frame lp-split__frame" data-reveal="">
             <div
               className="lp-frame__stage"
               role="img"

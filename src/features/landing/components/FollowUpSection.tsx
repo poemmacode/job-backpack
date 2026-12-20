@@ -6,15 +6,15 @@ export function FollowUpSection() {
     <section className="section lp-sec lp-sec--cards" id="follow-up" aria-labelledby="follow-up-h">
       <div className="wrap">
         <div className="lp-grid lp-head">
-          <h2 id="follow-up-h">
+          <h2 id="follow-up-h" data-reveal="">
             Follow-ups on every application. <span className="muted">Nothing waits unseen.</span>
           </h2>
-          <p className="lp-sec__lede">
+          <p className="lp-sec__lede" data-reveal="">
             The dashboard lists what needs a nudge, who you talked to and what was said.
           </p>
         </div>
         <div className="lp-grid lp-cards">
-          <article className="lp-card">
+          <article className="lp-card" data-reveal="">
             <h3>Flags applications after 14 days</h3>
             <p>Roles still at Interested or Applied two weeks on show up first.</p>
             <div className="lp-frame">
@@ -52,7 +52,7 @@ export function FollowUpSection() {
               </div>
             </div>
           </article>
-          <article className="lp-card">
+          <article className="lp-card" data-reveal="">
             <h3>Recruiters linked to each application</h3>
             <p>Email, LinkedIn profile and company, linked to every application.</p>
             <div className="lp-frame">
@@ -89,7 +89,7 @@ export function FollowUpSection() {
               </div>
             </div>
           </article>
-          <article className="lp-card">
+          <article className="lp-card" data-reveal="">
             <h3>Interview notes on each application</h3>
             <p>Interview, follow-up and feedback notes stay on the application.</p>
             <div className="lp-frame">
