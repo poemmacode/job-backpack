@@ -64,6 +64,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       data-type="software"
       data-radius="soft"
       data-buttons="arrow"

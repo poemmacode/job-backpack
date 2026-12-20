@@ -18,6 +18,14 @@
   }
 }
 
+/* ---------------------------------------------------------------- in-page scroll (Feature 042) */
+/* Only while the landing nav is on the page, so route changes elsewhere never animate. The
+   reduced-motion block in globals.css (!important) still turns the smoothness off. */
+html:has(.lp-nav) {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav);
+}
+
 /* ---------------------------------------------------------------- nav (nav-centre) */
 .lp-nav {
   position: fixed;
@@ -78,6 +86,20 @@
   background-size: 0% 1px;
   padding-bottom: 4px;
   transition: background-size 120ms var(--ease);
+}
+
+/* the section under the nav (Feature 042): its word in the accent, underlined */
+.lp-nav__links a[aria-current='location'] {
+  color: var(--accent);
+  background-position: 0 calc(100% + 4px);
+  background-size: 100% 1px;
+  transition:
+    color 150ms var(--ease),
+    background-size 150ms var(--ease);
+}
+
+.lp-sheet a[aria-current='location'] {
+  color: var(--accent);
 }
 
 @media (hover: hover) and (pointer: fine) {

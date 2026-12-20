@@ -46,6 +46,7 @@
 | 039 | AI Job Matching                | AI             | Alta      | ⏳ Pendiente  |
 | 040 | Public Feedback & Roadmap      | Growth         | Baja      | ⏳ Pendiente  |
 | 041 | UI Redesign (taste-skill)      | Foundation     | Alta      | ✅ Completado |
+| 042 | Landing Smooth Scroll          | Foundation     | Media     | ✅ Completado |
 
 
 ## Futuro
@@ -59,5 +60,4 @@
 - Fotografías propias del producto y de personas usándolo en la landing (Feature 041 usa solo UI dibujada)
 - Modo oscuro con los tokens de Feature 041
 - Íconos de línea en el timeline de actividad (hoy emojis en `activity/types.ts`)
-- Nav de la landing que marque la sección visible al hacer scroll
 - Migrar `src/middleware.ts` a la convención `proxy` de Next.js 16 (aviso del build)

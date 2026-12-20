@@ -1,11 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import BackpackIcon from '@/components/BackpackIcon';
 import { buttonClassName } from '@/components/Button';
 import { IconClose, IconMenu } from '@/components/icons';
+import { useActiveSection } from '../hooks/useActiveSection';
 import { LANDING_SECTIONS, type MainAction } from '../main-action';
+import { scrollToSection } from '../scroll';
+
+const SECTION_IDS = LANDING_SECTIONS.map((s) => s.id);
 
 interface LandingNavProps {
   action: MainAction;
@@ -15,6 +19,15 @@ interface LandingNavProps {
 /** nav-centre: the logo on the left line, five words in the middle, the main action on the right line. */
 export function LandingNav({ action, signedIn }: LandingNavProps) {
   const [open, setOpen] = useState(false);
+  const active = useActiveSection(SECTION_IDS);
+
+  // The sheet unmounts on the click that closes it, and a detached link cannot navigate, so its
+  // section links scroll once the sheet is gone (Feature 042).
+  const goFromSheet = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    setOpen(false);
+    requestAnimationFrame(() => scrollToSection(id));
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -39,7 +52,9 @@ export function LandingNav({ action, signedIn }: LandingNavProps) {
           <ul className="lp-nav__links">
             {LANDING_SECTIONS.map((s) => (
               <li key={s.id}>
-                <a href={`#${s.id}`}>{s.label}</a>
+                <a href={`#${s.id}`} aria-current={active === s.id ? 'location' : undefined}>
+                  {s.label}
+                </a>
               </li>
             ))}
           </ul>
@@ -68,7 +83,12 @@ export function LandingNav({ action, signedIn }: LandingNavProps) {
       {open && (
         <div id="lp-sheet" className="lp-sheet" onClick={() => setOpen(false)}>
           {LANDING_SECTIONS.map((s) => (
-            <a key={s.id} href={`#${s.id}`}>
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              aria-current={active === s.id ? 'location' : undefined}
+              onClick={(e) => goFromSheet(e, s.id)}
+            >
               {s.label}
             </a>
           ))}

@@ -85,6 +85,12 @@ La interfaz sigue la skill `design-taste-frontend` (tasteskill 2.5). Lo que hay 
 - **Íconos.** `src/components/icons/` (glifos de Lucide, ISC). Nada de emojis en la navegación.
 - **Kit de la skill.** `public/assets/` (`motion/`, `moments/`, `icons/`) se copia sin cambios; ESLint lo ignora
   y el middleware de auth no lo intercepta. La landing está en `src/features/landing/` con su CSS en `landing.css`.
+- **Scroll de la landing (Feature 042).** Los enlaces `#id` hacen scroll suave y dejan la sección debajo del nav
+  gracias a `html:has(.lp-nav)` en `landing.css` (`scroll-behavior: smooth` + `scroll-padding-top: var(--nav)`),
+  así que el resto de rutas no se anima; `data-scroll-behavior="smooth"` en `<html>` hace que Next fuerce el salto
+  instantáneo en los cambios de ruta. Los enlaces del panel móvil usan `scrollToSection()` (`scroll.ts`) porque el
+  panel se desmonta en el mismo click. `useActiveSection()` marca con `aria-current="location"` el enlace de la
+  sección visible. Con `prefers-reduced-motion` el salto es inmediato.
 - **Foco.** `globals.css` dibuja el anillo de foco (`:focus-visible`); no agregues `outline-none` ni
   `focus:outline-none`.
 
